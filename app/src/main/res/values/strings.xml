@@ -97,6 +97,9 @@
     <string name="scanning">Scanning barcode...</string>
 
     <!-- Notifications -->
+    <string name="label_notifications">Notifications</string>
+    <string name="switch_sms_notifications">Enable SMS Notifications</string>
+    <string name="sms_notification_summary">Receive SMS alerts for low stock</string>
     <string name="notification_low_stock">Low stock alert: %s has only %d items left</string>
     <string name="notification_out_of_stock">Out of stock: %s is no longer available</string>
     <string name="notification_goal_reached">Congratulations! You\'ve reached your inventory goal</string>

@@ -45,7 +45,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Add New Item"
+                        android:text="@string/add_item_title"
                         android:textColor="@color/md_theme_on_primary"
                         android:textSize="28sp"
                         android:textStyle="bold" />
@@ -54,10 +54,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Fill in the details below to add inventory"
+                        android:alpha="0.87"
+                        android:text="@string/add_item_subtitle"
                         android:textColor="@color/md_theme_on_primary"
-                        android:textSize="14sp"
-                        android:alpha="0.87" />
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -79,7 +79,7 @@
                     android:id="@+id/itemNameLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Item Name *"
+                    android:hint="@string/hint_item_name"
                     app:boxBackgroundMode="outline"
                     app:counterEnabled="true"
                     app:counterMaxLength="100"
@@ -100,7 +100,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="SKU &amp; Barcode"
+                    android:text="@string/label_sku_barcode"
                     android:textColor="@color/md_theme_on_background"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -120,7 +120,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="0.7"
-                        android:hint="SKU or Barcode *"
+                        android:hint="@string/hint_sku"
                         app:boxBackgroundMode="outline"
                         app:counterEnabled="true"
                         app:counterMaxLength="50"
@@ -142,7 +142,7 @@
                         android:layout_width="0dp"
                         android:layout_height="56dp"
                         android:layout_weight="0.3"
-                        android:contentDescription="Scan Barcode"
+                        android:contentDescription="@string/cd_scan_button"
                         android:insetBottom="0dp"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
@@ -161,11 +161,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Starting Quantity *"
+                    android:hint="@string/hint_quantity"
                     app:boxBackgroundMode="outline"
                     app:endIconMode="clear_text"
                     app:errorEnabled="true"
-                    app:prefixText="Qty: ">
+                    app:prefixText="@string/prefix_quantity">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editNewQuantity"
@@ -181,12 +181,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Description (Optional)"
+                    android:hint="@string/hint_description"
                     app:boxBackgroundMode="outline"
                     app:counterEnabled="true"
                     app:counterMaxLength="500"
                     app:endIconMode="clear_text"
-                    app:helperText="Add notes about this item">
+                    app:helperText="@string/helper_description">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editDescription"
@@ -204,16 +204,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Category (Optional)"
+                    android:hint="@string/hint_category"
                     app:boxBackgroundMode="outline"
                     app:endIconMode="dropdown_menu"
-                    app:helperText="Select or create a category">
+                    app:helperText="@string/helper_category">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/editCategory"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none" />
+                        android:inputType="none"
+                        android:minHeight="48dp"
+                        tools:ignore="SpeakableTextPresentCheck" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Minimum Stock Level (Optional Advanced Field) -->
@@ -222,11 +224,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Min. Stock Level (Optional)"
+                    android:hint="@string/hint_min_stock"
                     android:visibility="gone"
                     app:boxBackgroundMode="outline"
-                    app:helperText="Alert when below this amount"
-                    app:prefixText="Min: ">
+                    app:helperText="@string/helper_min_stock"
+                    app:prefixText="@string/prefix_min_stock">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editMinStock"
@@ -235,12 +237,67 @@
                         android:inputType="number" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Notifications Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/label_notifications"
+                    android:textColor="@color/md_theme_on_background"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/md_theme_outline_variant"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/switch_sms_notifications"
+                                android:textColor="@color/md_theme_on_surface"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/sms_notification_summary"
+                                android:textColor="@color/md_theme_outline"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchSmsNotifications"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Required Fields Note -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="* Required fields"
+                    android:text="@string/required_fields_note"
                     android:textColor="@color/md_theme_outline"
                     android:textSize="12sp" />
 
@@ -265,16 +322,16 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:layout_marginEnd="12dp"
-                            android:contentDescription="Error"
+                            android:contentDescription="@string/cd_error_icon"
                             android:src="@drawable/ic_error"
-                            android:tint="@color/md_theme_error" />
+                            app:tint="@color/md_theme_error" />
 
                         <TextView
                             android:id="@+id/errorMessage"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Error message"
+                            android:text="@string/error_please_fix"
                             android:textColor="@color/md_theme_error" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -301,19 +358,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="56dp"
-                    android:text="Save Item"
+                    android:text="@string/btn_save_item"
                     android:textSize="16sp"
                     app:cornerRadius="8dp" />
 
                 <!-- Cancel Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancel"
-
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:minHeight="56dp"
-                    android:text="Cancel"
+                    android:text="@string/btn_cancel"
                     android:textSize="16sp"
                     app:cornerRadius="8dp" />
             </LinearLayout>

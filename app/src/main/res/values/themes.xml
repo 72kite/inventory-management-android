@@ -7,4 +7,10 @@
         <item name="colorError">@color/md_theme_error</item>
         <item name="android:windowBackground">@color/md_theme_background</item>
     </style>
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/inventory_z_logo</item>
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
+    </style>
 </resources>

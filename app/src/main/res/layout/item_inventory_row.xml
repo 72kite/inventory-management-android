@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="12dp"
@@ -30,11 +31,11 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="Item Icon"
+                android:contentDescription="@string/cd_app_logo"
                 android:padding="8dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_box"
-                android:tint="@color/md_theme_primary" />
+                app:tint="@color/md_theme_primary" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Item Details Container -->
@@ -57,10 +58,10 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Sample Item Name"
                 android:textColor="@color/md_theme_on_surface"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="Sample Item Name" />
 
             <!-- Item SKU -->
             <TextView
@@ -70,9 +71,9 @@
                 android:layout_marginTop="4dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="SKU-12345"
                 android:textColor="@color/md_theme_outline"
-                android:textSize="13sp" />
+                android:textSize="13sp"
+                tools:text="SKU-12345" />
 
             <!-- Item Status Badge -->
             <com.google.android.material.chip.Chip
@@ -80,11 +81,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="In Stock"
                 android:textColor="@color/md_theme_on_secondary_container"
                 app:chipBackgroundColor="@color/md_theme_secondary_container"
                 app:chipCornerRadius="4dp"
-                app:chipMinHeight="24dp" />
+                app:chipMinHeight="24dp"
+                tools:text="In Stock" />
         </LinearLayout>
 
         <!-- Quantity Container -->
@@ -103,7 +104,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Qty"
+                android:text="@string/item_quantity_label"
                 android:textColor="@color/md_theme_outline"
                 android:textSize="12sp" />
 
@@ -113,10 +114,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="42"
                 android:textColor="@color/md_theme_primary"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="42" />
         </LinearLayout>
 
         <!-- Actions Container (Edit/Delete) -->
@@ -136,7 +137,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
-                android:contentDescription="Edit Item"
+                android:contentDescription="@string/cd_edit_button"
                 android:insetBottom="0dp"
                 android:insetLeft="0dp"
                 android:insetRight="0dp"
@@ -154,7 +155,7 @@
                 android:id="@+id/btnDeleteRow"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:contentDescription="Delete Item"
+                android:contentDescription="@string/cd_delete_button"
                 android:insetBottom="0dp"
                 android:insetLeft="0dp"
                 android:insetRight="0dp"
@@ -175,7 +176,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:text="Swipe for actions"
+            android:text="@string/swipe_hint"
             android:textColor="@color/md_theme_outline_variant"
             android:textSize="11sp"
             android:visibility="gone"

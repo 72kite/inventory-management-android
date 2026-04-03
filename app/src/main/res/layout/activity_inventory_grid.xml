@@ -8,7 +8,7 @@
     tools:context=".InventoryGridActivity">
 
     <!-- Material App Bar -->
-    <com.google.android.material.appbarwithfab.AppBarWithFABBehavior
+    <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -16,21 +16,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.appbarwithfab.AppBarLayout
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.appbarwithfab.MaterialToolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@color/md_theme_primary"
-                android:elevation="4dp"
-                app:navigationIcon="@drawable/ic_menu"
-                app:title="Inventory Items"
-                app:titleTextColor="@color/md_theme_on_primary" />
-        </com.google.android.material.appbarwithfab.AppBarLayout>
-    </com.google.android.material.appbarwithfab.AppBarWithFABBehavior>
+            android:layout_height="56dp"
+            android:background="@color/md_theme_primary"
+            android:elevation="4dp"
+            app:navigationIcon="@drawable/ic_menu"
+            app:title="@string/inventory_title"
+            app:titleTextColor="@color/md_theme_on_primary" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- Empty State (initially visible, hidden when data exists) -->
     <LinearLayout
@@ -48,16 +43,16 @@
         <ImageView
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:contentDescription="Empty State Icon"
+            android:contentDescription="@string/cd_empty_state_icon"
             android:scaleType="centerInside"
             android:src="@drawable/ic_empty_inventory"
-            android:tint="@color/md_theme_outline_variant" />
+            app:tint="@color/md_theme_outline_variant" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="No Items Yet"
+            android:text="@string/empty_state_title"
             android:textColor="@color/md_theme_on_background"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -66,7 +61,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Add your first inventory item to get started"
+            android:text="@string/empty_state_message"
             android:textAlignment="center"
             android:textColor="@color/md_theme_outline"
             android:textSize="14sp" />
@@ -111,7 +106,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Total Items"
+                    android:text="@string/stats_total_items"
                     android:textColor="@color/md_theme_outline"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -143,7 +138,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Total Units"
+                    android:text="@string/stats_total_units"
                     android:textColor="@color/md_theme_outline"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -170,8 +165,8 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
-        android:contentDescription="Add New Item"
-        android:text="Add Item"
+        android:contentDescription="@string/cd_add_button"
+        android:text="@string/btn_add_item"
         app:icon="@drawable/ic_add"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -182,7 +177,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:hint="Search items..."
+        android:hint="@string/search_hint"
         android:visibility="gone"
         app:boxBackgroundMode="outline"
         app:endIconMode="clear_text"

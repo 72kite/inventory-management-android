@@ -70,4 +70,12 @@
     <color name="md_theme_outline_dark">#938F99</color>
     <color name="md_theme_outline_variant_dark">#49454E</color>
 
+    <!-- Custom Warning Colors -->
+    <color name="md_theme_warning">#FB8C00</color>
+    <color name="md_theme_warning_container">#FFE0B2</color>
+    <color name="md_theme_on_warning">#FFFFFF</color>
+    <color name="md_theme_on_warning_container">#5D4037</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>
