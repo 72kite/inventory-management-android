@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Internal-use planning/reflection docs (not part of the public repo)
+/Algorithm_Implementation_Guide.md
+/Career_Reflection_Status.md
+/Code_Review_Script.md
+/Enhancement_Plan.md
+/Milestone_Three_Narrative.md
