@@ -1,0 +1,13 @@
+# Normalize line endings across platforms; diff/merge as text where it makes sense.
+* text=auto eol=lf
+
+*.jpg -text
+*.jpeg -text
+*.png -text
+*.gif -text
+*.webp -text
+*.ico -text
+*.jks -text
+*.keystore -text
+
+*.bat text eol=crlf
