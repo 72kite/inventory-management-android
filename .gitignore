@@ -1,12 +1,6 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
 .DS_Store
 /build
 /captures
@@ -14,9 +8,17 @@
 .cxx
 local.properties
 
-# Internal-use planning/reflection docs (not part of the public repo)
-/Algorithm_Implementation_Guide.md
-/Career_Reflection_Status.md
-/Code_Review_Script.md
-/Enhancement_Plan.md
-/Milestone_Three_Narrative.md
+# IDE project files — not needed to build/run the app from the command line
+/.idea/
+
+# Internal-use planning/reflection docs and submission deliverables
+# (journals, narratives, zips, docx) are not needed to build the app —
+# keep only the top-level README.md tracked.
+/*.md
+!/README.md
+/*.docx
+/*.zip
+
+# Course submission staging folders (duplicate project copies, docx/zip bundles)
+/E3-Database/
+/w5/

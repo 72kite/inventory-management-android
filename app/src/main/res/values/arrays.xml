@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Predefined inventory categories shown in Add Item's category dropdown.
+         The field still accepts free text for anything not listed here. -->
+    <string-array name="inventory_categories">
+        <item>Electronics</item>
+        <item>Office Supplies</item>
+        <item>Furniture</item>
+        <item>Tools &amp; Hardware</item>
+        <item>Electrical Components</item>
+        <item>Plumbing Supplies</item>
+        <item>Automotive</item>
+        <item>Apparel &amp; Accessories</item>
+        <item>Footwear</item>
+        <item>Food &amp; Beverage</item>
+        <item>Health &amp; Beauty</item>
+        <item>Medical Supplies</item>
+        <item>Cleaning Supplies</item>
+        <item>Safety Equipment</item>
+        <item>Sporting Goods</item>
+        <item>Toys &amp; Games</item>
+        <item>Books &amp; Media</item>
+        <item>Stationery</item>
+        <item>Art &amp; Craft Supplies</item>
+        <item>Musical Instruments</item>
+        <item>Jewelry</item>
+        <item>Pet Supplies</item>
+        <item>Garden &amp; Outdoor</item>
+        <item>Kitchenware</item>
+        <item>Home Decor</item>
+        <item>Baby Products</item>
+        <item>Raw Materials</item>
+        <item>Packaging &amp; Shipping</item>
+        <item>Industrial Equipment</item>
+        <item>Miscellaneous</item>
+    </string-array>
+</resources>

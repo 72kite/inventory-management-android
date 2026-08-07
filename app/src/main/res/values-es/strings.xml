@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name (left untranslated — it's a product/build codename, not language content) -->
+    <string name="app_name">Beta_ZWareID_P360_zb38fqH ZION-DJK </string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Inventario de Almacén</string>
+    <string name="login_subtitle">Gestión Segura de Inventario</string>
+    <string name="hint_username">Usuario o Correo Electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_login">Iniciar Sesión</string>
+    <string name="btn_create_account">Crear Cuenta</string>
+    <string name="create_account_title">Crear Cuenta</string>
+    <string name="btn_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="error_invalid_credentials">Usuario o contraseña incorrectos</string>
+    <string name="error_username_required">El usuario es obligatorio</string>
+    <string name="error_password_required">La contraseña es obligatoria</string>
+    <string name="error_password_length">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="new_user_prompt">¿Usuario nuevo?</string>
+
+    <!-- Inventory Grid Screen -->
+    <string name="inventory_title">Artículos del Inventario</string>
+    <string name="empty_state_title">Aún no hay artículos</string>
+    <string name="empty_state_message">Agrega tu primer artículo para comenzar</string>
+    <string name="stats_total_items">Artículos Totales</string>
+    <string name="stats_total_units">Unidades Totales</string>
+    <string name="stats_total_value">Valor Total</string>
+    <string name="currency_format">$%,.2f</string>
+    <string name="history_title">Historial</string>
+    <string name="history_empty">Aún no hay actividad. Los cambios en tu inventario aparecerán aquí.</string>
+    <string name="history_action_created">Creado</string>
+    <string name="history_action_updated">Actualizado</string>
+    <string name="history_action_quantity_changed">Cantidad Modificada</string>
+    <string name="history_action_deleted">Eliminado</string>
+    <string name="btn_add_item">Agregar Artículo</string>
+    <string name="search_hint">Buscar artículos...</string>
+    <string name="item_name_label">Nombre del Artículo</string>
+    <string name="item_quantity_label">Cant.</string>
+    <string name="item_action_label">Acción</string>
+
+    <!-- Inventory Row Item -->
+    <string name="item_sku">SKU</string>
+    <string name="status_in_stock">En Stock</string>
+    <string name="status_low_stock">Stock Bajo</string>
+    <string name="status_out_of_stock">Agotado</string>
+    <string name="btn_edit">Editar Artículo</string>
+    <string name="btn_delete">Eliminar Artículo</string>
+    <string name="swipe_hint">Desliza para más acciones</string>
+
+    <!-- Add Item Screen -->
+    <string name="add_item_title">Agregar Nuevo Artículo</string>
+    <string name="add_item_subtitle">Completa los detalles a continuación para agregar inventario</string>
+    <string name="hint_item_name">Nombre del Artículo</string>
+    <string name="hint_sku">SKU o Código de Barras</string>
+    <string name="hint_quantity">Cantidad Inicial</string>
+    <string name="hint_description">Descripción</string>
+    <string name="hint_category">Categoría</string>
+    <string name="hint_min_stock">Nivel Mín. de Stock</string>
+    <string name="hint_unit_price">Precio Unitario (opcional)</string>
+    <string name="prefix_unit_price">$ </string>
+    <string name="label_sku_barcode">SKU y Código de Barras</string>
+    <string name="btn_scan_barcode">Escanear Código</string>
+    <string name="btn_save_item">Guardar Artículo</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="required_fields_note">* Campos obligatorios</string>
+    <string name="helper_description">Agrega notas sobre este artículo</string>
+    <string name="helper_category">Selecciona o crea una categoría</string>
+    <string name="btn_add_photo">Agregar Foto</string>
+    <string name="btn_search_image">Buscar Imagen</string>
+    <string name="label_item_photo">Foto</string>
+    <string name="helper_min_stock">Alertar cuando esté por debajo de esta cantidad</string>
+    <string name="prefix_quantity">Cant.: </string>
+    <string name="prefix_min_stock">Mín.: </string>
+    <string name="counter_max_name">100</string>
+    <string name="counter_max_sku">50</string>
+    <string name="counter_max_description">500</string>
+
+    <!-- Error Messages -->
+    <string name="error_empty_field">Este campo es obligatorio</string>
+    <string name="error_invalid_input">Entrada no válida</string>
+    <string name="error_item_exists">Ya existe un artículo con este SKU</string>
+    <string name="error_network">Error de red. Inténtalo de nuevo.</string>
+    <string name="error_database">Error de base de datos. Inténtalo de nuevo.</string>
+    <string name="error_please_fix">Corrige los errores anteriores</string>
+    <string name="error_image_load_failed">No se pudo cargar esa imagen</string>
+    <string name="error_enter_name_for_search">Ingresa un nombre de artículo primero para buscar imágenes</string>
+    <string name="error_scanner_unavailable">Escáner de códigos no disponible en este dispositivo</string>
+
+    <!-- Success Messages -->
+    <string name="success_item_added">Artículo agregado correctamente</string>
+    <string name="success_item_updated">Artículo actualizado correctamente</string>
+    <string name="success_item_deleted">Artículo eliminado correctamente</string>
+    <string name="success_login">Inicio de sesión exitoso</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_confirm_delete">¿Estás seguro de que deseas eliminar este artículo?</string>
+    <string name="dialog_yes">Sí</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="dialog_ok">Aceptar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="dialog_logout_title">Cerrar Sesión</string>
+    <string name="dialog_logout_message">¿Estás seguro de que deseas cerrar sesión?</string>
+
+    <!-- Navigation Drawer / Settings -->
+    <string name="settings_title">Configuración</string>
+    <string name="btn_logout">Cerrar Sesión</string>
+    <string name="nav_header_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="cd_sort_button">Ordenar inventario</string>
+    <string name="cd_scan_restock_button">Escanear para reabastecer</string>
+    <string name="scan_restock_dialog_title">Actualizar Cantidad</string>
+    <string name="scan_restock_not_found">No se encontró ningún artículo para %1$s</string>
+    <string name="scan_restock_update">Actualizar</string>
+    <string name="cd_select_mode_button">Seleccionar artículos</string>
+    <string name="cd_cancel_selection">Cancelar selección</string>
+    <string name="cd_select_item">Seleccionar este artículo</string>
+    <string name="selection_count">%1$d seleccionados</string>
+    <string name="bulk_delete_confirm_title">¿Eliminar %1$d artículos?</string>
+    <string name="bulk_delete_confirm_message">Esta acción no se puede deshacer.</string>
+    <string name="bulk_delete_success">%1$d artículos eliminados</string>
+    <string name="cd_increment_quantity">Aumentar cantidad en uno</string>
+    <string name="cd_decrement_quantity">Disminuir cantidad en uno</string>
+    <string name="duplicate_name_suffix">%1$s (Copia)</string>
+    <string name="duplicating_item_toast">Duplicando %1$s…</string>
+    <string name="sort_name">Nombre (A–Z)</string>
+    <string name="sort_quantity_asc">Cantidad (menor a mayor)</string>
+    <string name="sort_quantity_desc">Cantidad (mayor a menor)</string>
+    <string name="sort_category">Categoría</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_low_stock">Stock Bajo</string>
+    <string name="filter_out_of_stock">Agotado</string>
+    <string name="shortcut_add_item_short">Agregar Artículo</string>
+    <string name="shortcut_add_item_long">Agregar Artículo al Inventario</string>
+    <string name="lock_title">Inventario Bloqueado</string>
+    <string name="lock_subtitle">Verifica que eres tú para continuar</string>
+    <string name="btn_unlock">Desbloquear</string>
+    <string name="biometric_prompt_title">Desbloquear Inventario</string>
+    <string name="switch_biometric_lock">Requerir desbloqueo al reabrir la app</string>
+    <string name="biometric_lock_summary">Usa la huella digital, el rostro o el bloqueo de pantalla del dispositivo</string>
+    <string name="error_no_biometric_available">Configura un bloqueo de pantalla, huella digital o reconocimiento facial en este dispositivo primero</string>
+    <string name="import_csv_helper">Espera las mismas columnas que la Exportación (Nombre, SKU, Cantidad, Categoría, Nivel Mín. de Stock, Descripción, Precio Unitario), más una octava columna opcional \"Image URL\" para obtener una foto de cada artículo. Las filas con un SKU que ya tienes se omiten.</string>
+    <string name="import_csv_empty_file">Ese archivo está vacío</string>
+    <string name="import_csv_failed">Error en la importación: %1$s</string>
+    <string name="import_csv_summary">Se importaron %1$d artículos</string>
+    <string name="import_csv_summary_images">, %1$d fotos descargadas</string>
+    <string name="import_row_ok">✓ %1$s (%2$s) — cant. %3$d</string>
+    <string name="import_row_duplicate">⚠ Omitido — el SKU %1$s ya existe</string>
+    <string name="import_row_error">✗ Fila %1$d — falta el nombre, SKU o cantidad</string>
+    <string name="import_preview_title">¿Importar %1$d de %2$d filas?</string>
+    <string name="import_preview_confirm">Importar %1$d</string>
+    <string name="insights_title">Estadísticas</string>
+    <string name="insights_value_by_category">Valor por Categoría</string>
+    <string name="insights_empty">Agrega precios unitarios a tus artículos para ver el valor por categoría.</string>
+    <string name="category_uncategorized">Sin categoría</string>
+
+    <!-- Permissions -->
+    <string name="permission_sms_title">Permiso de SMS Requerido</string>
+    <string name="permission_sms_message">Esta app necesita permiso para enviar notificaciones por SMS de alertas de inventario</string>
+    <string name="permission_grant">Conceder</string>
+    <string name="permission_deny">Denegar</string>
+
+    <!-- Loading/Progress -->
+    <string name="loading">Cargando...</string>
+    <string name="saving">Guardando...</string>
+
+    <!-- Notifications -->
+    <string name="label_notifications">Notificaciones</string>
+    <string name="switch_sms_notifications">Activar Notificaciones por SMS</string>
+    <string name="sms_notification_summary">Recibir alertas por SMS de stock bajo</string>
+    <string name="notification_low_stock">Alerta de stock bajo: a %s le quedan solo %d artículos</string>
+    <string name="notification_out_of_stock">Agotado: %s ya no está disponible</string>
+    <string name="notification_goal_reached">¡Felicidades! Has alcanzado tu meta de inventario</string>
+
+    <!-- Content Descriptions (Accessibility) -->
+    <string name="cd_app_logo">Logotipo de la app Inventario de Almacén</string>
+    <string name="cd_add_button">Agregar nuevo artículo al inventario</string>
+    <string name="cd_delete_button">Eliminar este artículo</string>
+    <string name="cd_edit_button">Editar este artículo</string>
+    <string name="cd_scan_button">Escanear código de barras</string>
+    <string name="cd_item_photo">Foto del artículo</string>
+    <string name="cd_search_icon">Buscar en el inventario</string>
+    <string name="cd_menu_icon">Abrir menú</string>
+    <string name="cd_navigate_back">Volver atrás</string>
+    <string name="cd_error_icon">Indicador de error</string>
+    <string name="cd_empty_state_icon">Icono de inventario vacío</string>
+
+</resources>

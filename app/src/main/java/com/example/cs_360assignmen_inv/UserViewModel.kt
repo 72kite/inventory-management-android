@@ -8,8 +8,8 @@ import kotlinx.coroutines.launch
  */
 class UserViewModel(private val repository: UserRepository) : ViewModel() {
 
-    private val _loginResult = MutableLiveData<Boolean>()
-    val loginResult: LiveData<Boolean> = _loginResult
+    private val _loginResult = MutableLiveData<User?>()
+    val loginResult: LiveData<User?> = _loginResult
 
     private val _registrationResult = MutableLiveData<Boolean>()
     val registrationResult: LiveData<Boolean> = _registrationResult
@@ -17,24 +17,34 @@ class UserViewModel(private val repository: UserRepository) : ViewModel() {
     private val _usernameTaken = MutableLiveData<Boolean>()
     val usernameTaken: LiveData<Boolean> = _usernameTaken
 
+    private val _ssoResult = MutableLiveData<User?>()
+    val ssoResult: LiveData<User?> = _ssoResult
+
     /**
-     * Attempts to log in the user.
+     * Attempts to log in the user. Posts the authenticated [User] on success, null otherwise.
      */
     fun login(username: String, password: String) = viewModelScope.launch {
-        val success = repository.authenticate(username, password)
-        _loginResult.postValue(success)
+        _loginResult.postValue(repository.authenticate(username, password))
     }
 
     /**
-     * Registers a new user.
+     * Registers a new user, hashing the password with a fresh per-user salt.
      */
     fun register(username: String, password: String) = viewModelScope.launch {
         if (repository.isUsernameTaken(username)) {
             _usernameTaken.postValue(true)
         } else {
-            val success = repository.registerUser(User(username = username, password = password))
-            _registrationResult.postValue(success)
+            _registrationResult.postValue(repository.registerUser(username, password) != null)
         }
+    }
+
+    /**
+     * Finds or creates the local account for a completed Google Sign-In and
+     * posts it as a successful login. [ssoSubject] is the provider's stable
+     * per-account id (Google's `sub` claim) — see [UserRepository.findOrCreateSsoUser].
+     */
+    fun signInWithGoogle(ssoSubject: String, email: String?, displayName: String?) = viewModelScope.launch {
+        _ssoResult.postValue(repository.findOrCreateSsoUser(ssoSubject, email, displayName))
     }
 }
 

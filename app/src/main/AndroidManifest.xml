@@ -37,6 +37,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- Inventory Grid Activity -->
@@ -45,17 +48,48 @@
             android:label="@string/inventory_title"
             android:exported="false" />
 
-        <!-- Add Item Activity -->
+        <!-- Add Item Activity. Exported so the launcher's "Add Item" static
+             shortcut (res/xml/shortcuts.xml) can target it directly; it still
+             enforces its own session check in onCreate, so nothing sensitive
+             is exposed by allowing external launch. -->
         <activity
             android:name=".AddItemActivity"
             android:label="@string/add_item_title"
+            android:exported="true" />
+
+        <!-- Settings Activity (opened from the Inventory Grid overflow menu) -->
+        <activity
+            android:name=".SettingsActivity"
+            android:label="@string/settings_title"
             android:exported="false" />
 
-        <!-- Optional: Create Account Activity (if separate) -->
+        <!-- Read-only audit trail (opened from the nav drawer) -->
         <activity
-            android:name=".CreateAccountActivity"
-            android:label="@string/create_account_title"
+            android:name=".HistoryActivity"
+            android:label="@string/history_title"
             android:exported="false" />
+
+        <!-- Value-by-category chart (opened from the nav drawer) -->
+        <activity
+            android:name=".InsightsActivity"
+            android:label="@string/insights_title"
+            android:exported="false" />
+
+        <!-- Biometric re-lock challenge shown by SecuredActivity on resume. -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false" />
+
+        <!-- Shares CSV exports (Settings > Export Inventory to CSV) without needing storage permissions. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

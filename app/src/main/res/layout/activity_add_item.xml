@@ -175,6 +175,25 @@
                         android:nextFocusDown="@+id/editDescription" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Unit Price (Optional) -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/unitPriceLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="@string/hint_unit_price"
+                    app:boxBackgroundMode="outline"
+                    app:endIconMode="clear_text"
+                    app:errorEnabled="true"
+                    app:prefixText="@string/prefix_unit_price">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editUnitPrice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <!-- Description Input (Optional) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/descriptionLayout"
@@ -213,10 +232,69 @@
                         android:id="@+id/editCategory"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
+                        android:inputType="text"
                         android:minHeight="48dp"
                         tools:ignore="SpeakableTextPresentCheck" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Item Photo (Optional) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/label_item_photo"
+                    android:textColor="@color/md_theme_on_background"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/md_theme_outline_variant"
+                        app:strokeWidth="1dp">
+
+                        <ImageView
+                            android:id="@+id/imageItemPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/cd_item_photo"
+                            android:padding="12dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_box" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddPhoto"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/btn_add_photo" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSearchImage"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/btn_search_image" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <!-- Minimum Stock Level (Optional Advanced Field) -->
                 <com.google.android.material.textfield.TextInputLayout
@@ -225,7 +303,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:hint="@string/hint_min_stock"
-                    android:visibility="gone"
                     app:boxBackgroundMode="outline"
                     app:helperText="@string/helper_min_stock"
                     app:prefixText="@string/prefix_min_stock">

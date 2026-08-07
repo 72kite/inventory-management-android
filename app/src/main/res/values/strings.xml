@@ -17,6 +17,21 @@
     <string name="error_password_required">Password is required</string>
     <string name="error_password_length">Password must be at least 6 characters</string>
     <string name="new_user_prompt">New User?</string>
+    <string name="divider_or">or</string>
+    <string name="btn_sso_google">Sign in with Google</string>
+    <string name="cd_google_logo">Google logo</string>
+    <string name="server_section_toggle">Self-hosted server (optional)</string>
+    <string name="hint_server_url">Server URL</string>
+    <string name="helper_server_url">Point the app at your self-hosted backend, or leave blank to keep everything on this device.</string>
+    <string name="btn_save_server_url">Save</string>
+    <string name="toast_server_url_saved">Server URL saved</string>
+    <string name="toast_server_url_cleared">Server URL cleared — using local storage only</string>
+    <string name="dialog_google_not_configured_title">Google Sign-In not set up</string>
+    <string name="dialog_google_not_configured_message">This build doesn\'t have a Google OAuth client ID configured yet. Add GOOGLE_OAUTH_WEB_CLIENT_ID=&lt;your web client id&gt; to local.properties to enable Sign-In with Google.</string>
+    <string name="dialog_forgot_password_title">Forgot your password?</string>
+    <string name="dialog_forgot_password_message">Accounts on this device are stored locally and your password is never recoverable, even by this app. If you\'re locked out, create a new account below. If you sign in with Google, use the Google button instead — there\'s no password to remember.</string>
+    <string name="error_sso_cancelled">Sign-in was cancelled</string>
+    <string name="error_sso_failed">Google sign-in failed: %1$s</string>
 
     <!-- Inventory Grid Screen -->
     <string name="inventory_title">Inventory Items</string>
@@ -24,6 +39,14 @@
     <string name="empty_state_message">Add your first inventory item to get started</string>
     <string name="stats_total_items">Total Items</string>
     <string name="stats_total_units">Total Units</string>
+    <string name="stats_total_value">Total Value</string>
+    <string name="currency_format">$%,.2f</string>
+    <string name="history_title">History</string>
+    <string name="history_empty">No activity yet. Changes to your inventory show up here.</string>
+    <string name="history_action_created">Created</string>
+    <string name="history_action_updated">Updated</string>
+    <string name="history_action_quantity_changed">Quantity Changed</string>
+    <string name="history_action_deleted">Deleted</string>
     <string name="btn_add_item">Add Item</string>
     <string name="search_hint">Search items...</string>
     <string name="item_name_label">Item Name</string>
@@ -48,6 +71,8 @@
     <string name="hint_description">Description</string>
     <string name="hint_category">Category</string>
     <string name="hint_min_stock">Min. Stock Level</string>
+    <string name="hint_unit_price">Unit Price (optional)</string>
+    <string name="prefix_unit_price">$ </string>
     <string name="label_sku_barcode">SKU &amp; Barcode</string>
     <string name="btn_scan_barcode">Scan Barcode</string>
     <string name="btn_save_item">Save Item</string>
@@ -55,6 +80,9 @@
     <string name="required_fields_note">* Required fields</string>
     <string name="helper_description">Add notes about this item</string>
     <string name="helper_category">Select or create a category</string>
+    <string name="btn_add_photo">Add Photo</string>
+    <string name="btn_search_image">Find Image</string>
+    <string name="label_item_photo">Photo</string>
     <string name="helper_min_stock">Alert when below this amount</string>
     <string name="prefix_quantity">Qty: </string>
     <string name="prefix_min_stock">Min: </string>
@@ -69,6 +97,9 @@
     <string name="error_network">Network error. Please try again.</string>
     <string name="error_database">Database error. Please try again.</string>
     <string name="error_please_fix">Please fix the errors above</string>
+    <string name="error_image_load_failed">Couldn\'t load that image</string>
+    <string name="error_enter_name_for_search">Enter an item name first to search for images</string>
+    <string name="error_scanner_unavailable">Barcode scanner unavailable on this device</string>
 
     <!-- Success Messages -->
     <string name="success_item_added">Item added successfully</string>
@@ -82,19 +113,70 @@
     <string name="dialog_no">No</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_ok">OK</string>
+    <string name="action_undo">Undo</string>
+    <string name="dialog_logout_title">Log Out</string>
+    <string name="dialog_logout_message">Are you sure you want to log out?</string>
+
+    <!-- Navigation Drawer / Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="nav_header_signed_in_as">Signed in as %1$s</string>
+    <string name="cd_sort_button">Sort inventory</string>
+    <string name="cd_scan_restock_button">Scan to restock</string>
+    <string name="scan_restock_dialog_title">Update Quantity</string>
+    <string name="scan_restock_not_found">No item found for %1$s</string>
+    <string name="scan_restock_update">Update</string>
+    <string name="cd_select_mode_button">Select items</string>
+    <string name="cd_cancel_selection">Cancel selection</string>
+    <string name="cd_select_item">Select this item</string>
+    <string name="selection_count">%1$d selected</string>
+    <string name="bulk_delete_confirm_title">Delete %1$d items?</string>
+    <string name="bulk_delete_confirm_message">This can\'t be undone.</string>
+    <string name="bulk_delete_success">%1$d items deleted</string>
+    <string name="cd_increment_quantity">Increase quantity by one</string>
+    <string name="cd_decrement_quantity">Decrease quantity by one</string>
+    <string name="duplicate_name_suffix">%1$s (Copy)</string>
+    <string name="duplicating_item_toast">Duplicating %1$s…</string>
+    <string name="sort_name">Name (A–Z)</string>
+    <string name="sort_quantity_asc">Quantity (low to high)</string>
+    <string name="sort_quantity_desc">Quantity (high to low)</string>
+    <string name="sort_category">Category</string>
+    <string name="filter_all">All</string>
+    <string name="filter_low_stock">Low Stock</string>
+    <string name="filter_out_of_stock">Out of Stock</string>
+    <string name="shortcut_add_item_short">Add Item</string>
+    <string name="shortcut_add_item_long">Add Inventory Item</string>
+    <string name="lock_title">Inventory Locked</string>
+    <string name="lock_subtitle">Verify it\'s you to continue</string>
+    <string name="btn_unlock">Unlock</string>
+    <string name="biometric_prompt_title">Unlock Inventory</string>
+    <string name="switch_biometric_lock">Require unlock when reopening the app</string>
+    <string name="biometric_lock_summary">Uses your device\'s fingerprint, face, or screen lock</string>
+    <string name="error_no_biometric_available">Set up a screen lock, fingerprint, or face unlock on this device first</string>
+    <string name="import_csv_helper">Expects the same columns as Export (Name, SKU, Quantity, Category, Min Stock Level, Description, Unit Price), plus an optional 8th \"Image URL\" column to fetch a photo per item. Rows with a SKU you already have are skipped.</string>
+    <string name="import_csv_empty_file">That file is empty</string>
+    <string name="import_csv_failed">Import failed: %1$s</string>
+    <string name="import_csv_summary">Imported %1$d items</string>
+    <string name="import_csv_summary_images">, %1$d photos downloaded</string>
+    <string name="import_row_ok">✓ %1$s (%2$s) — qty %3$d</string>
+    <string name="import_row_duplicate">⚠ Skipped — SKU %1$s already exists</string>
+    <string name="import_row_error">✗ Row %1$d — missing name, SKU, or quantity</string>
+    <string name="import_preview_title">Import %1$d of %2$d rows?</string>
+    <string name="import_preview_confirm">Import %1$d</string>
+    <string name="insights_title">Insights</string>
+    <string name="insights_value_by_category">Value by Category</string>
+    <string name="insights_empty">Add unit prices to your items to see value by category.</string>
+    <string name="category_uncategorized">Uncategorized</string>
 
     <!-- Permissions -->
     <string name="permission_sms_title">SMS Permission Required</string>
     <string name="permission_sms_message">This app needs permission to send SMS notifications for inventory alerts</string>
-    <string name="permission_camera_title">Camera Permission Required</string>
-    <string name="permission_camera_message">This app needs camera permission for barcode scanning</string>
     <string name="permission_grant">Grant</string>
     <string name="permission_deny">Deny</string>
 
     <!-- Loading/Progress -->
     <string name="loading">Loading...</string>
     <string name="saving">Saving...</string>
-    <string name="scanning">Scanning barcode...</string>
 
     <!-- Notifications -->
     <string name="label_notifications">Notifications</string>
@@ -110,8 +192,10 @@
     <string name="cd_delete_button">Delete this item</string>
     <string name="cd_edit_button">Edit this item</string>
     <string name="cd_scan_button">Scan barcode</string>
+    <string name="cd_item_photo">Item photo</string>
     <string name="cd_search_icon">Search inventory</string>
     <string name="cd_menu_icon">Open menu</string>
+    <string name="cd_navigate_back">Navigate back</string>
     <string name="cd_error_icon">Error indicator</string>
     <string name="cd_empty_state_icon">Empty inventory icon</string>
 

@@ -13,6 +13,7 @@
         android:background="@color/md_theme_primary"
         app:title="Settings"
         app:titleTextColor="@color/md_theme_on_primary"
+        app:navigationContentDescription="@string/cd_navigate_back"
         app:navigationIcon="@drawable/ic_back" />
 
     <ScrollView
@@ -62,7 +63,50 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Alert when quantity falls below 5"
+                android:text="Alert when quantity falls below an item's Min Stock Level"
+                android:textSize="12sp"
+                android:textColor="@color/md_theme_outline"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/smsNumberLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Alert phone number"
+                app:boxBackgroundMode="outline"
+                app:helperText="Where low-stock SMS alerts are sent. Leave blank to just preview alerts.">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editSmsNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/md_theme_outline_variant"
+                android:layout_marginVertical="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Security"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchBiometricLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/switch_biometric_lock" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/biometric_lock_summary"
                 android:textSize="12sp"
                 android:textColor="@color/md_theme_outline"/>
 
@@ -86,6 +130,22 @@
                 android:layout_height="wrap_content"
                 android:text="Export Inventory to CSV"
                 style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+            <Button
+                android:id="@+id/btnImportCsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Import Inventory from CSV"
+                style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/import_csv_helper"
+                android:textSize="12sp"
+                android:textColor="@color/md_theme_outline"/>
 
         </LinearLayout>
     </ScrollView>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Layouts reference @color/md_theme_* literally (not via theme attrs like
+        ?attr/colorSurface), so those base names need their own night override
+        here or every screen stays stuck in light colors when dark mode is on —
+        only theme-attr-driven native widgets (status bar, default Material
+        widget tinting) would actually flip. Values mirror the *_dark colors
+        already defined in values/colors.xml, which values-night/themes.xml
+        uses for the theme-attribute side of the same switch.
+    -->
+
+    <color name="md_theme_primary">#D0BCFF</color>
+    <color name="md_theme_primary_container">#4F378B</color>
+    <color name="md_theme_on_primary">#370B1E</color>
+    <color name="md_theme_on_primary_container">#EADDFF</color>
+
+    <color name="md_theme_secondary">#CCC7D8</color>
+    <color name="md_theme_secondary_container">#4A4458</color>
+    <color name="md_theme_on_secondary">#332D41</color>
+    <color name="md_theme_on_secondary_container">#E8DEF8</color>
+
+    <color name="md_theme_tertiary">#F4B8C2</color>
+    <color name="md_theme_tertiary_container">#633048</color>
+    <color name="md_theme_on_tertiary">#492532</color>
+    <color name="md_theme_on_tertiary_container">#FFD8E4</color>
+
+    <color name="md_theme_error">#F2B8B5</color>
+    <color name="md_theme_error_container">#8C1D18</color>
+    <color name="md_theme_on_error">#601410</color>
+    <color name="md_theme_on_error_container">#F9DEDC</color>
+
+    <color name="md_theme_background">#1C1B1F</color>
+    <color name="md_theme_on_background">#E6E1E6</color>
+    <color name="md_theme_surface">#1C1B1F</color>
+    <color name="md_theme_on_surface">#E6E1E6</color>
+    <color name="md_theme_surface_variant">#49454E</color>
+    <color name="md_theme_on_surface_variant">#CAC7D0</color>
+
+    <color name="md_theme_outline">#938F99</color>
+    <color name="md_theme_outline_variant">#49454E</color>
+    <color name="md_theme_scrim">#000000</color>
+
+    <!-- No pre-existing *_dark variant for warning; picked to hold the same
+         contrast relationship (amber-on-dark-brown) as the light version. -->
+    <color name="md_theme_warning">#FFB74D</color>
+    <color name="md_theme_warning_container">#7A4A00</color>
+    <color name="md_theme_on_warning">#4A2800</color>
+    <color name="md_theme_on_warning_container">#FFDDB3</color>
+</resources>

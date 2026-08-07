@@ -1,29 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="176dp"
     android:background="@color/md_theme_primary"
     android:gravity="bottom"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:theme="@style/ThemeOverlay.AppCompat.Dark">
+    android:padding="16dp">
 
     <ImageView
         android:layout_width="64dp"
         android:layout_height="64dp"
+        android:contentDescription="@string/cd_app_logo"
         android:src="@drawable/inventory_z_logo" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Beta ZWareID"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+        android:text="@string/login_title"
+        android:textColor="@color/md_theme_on_primary"
+        android:textSize="16sp"
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/navHeaderUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="zion@example.com" />
+        android:textColor="@color/md_theme_on_primary"
+        tools:text="signed in as ..." />
 
 </LinearLayout>

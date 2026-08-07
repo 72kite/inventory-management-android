@@ -16,6 +16,18 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <!-- Bulk-select checkbox (only visible while selection mode is active) -->
+        <CheckBox
+            android:id="@+id/itemCheckbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/cd_select_item"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <!-- Item Icon Container -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/iconCard"
@@ -25,17 +37,17 @@
             app:cardCornerRadius="8dp"
             app:cardElevation="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/itemCheckbox"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
+                android:id="@+id/itemThumbnail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="@string/cd_app_logo"
                 android:padding="8dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_box"
-                app:tint="@color/md_theme_primary" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_box" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Item Details Container -->
@@ -88,13 +100,13 @@
                 tools:text="In Stock" />
         </LinearLayout>
 
-        <!-- Quantity Container -->
+        <!-- Quantity Container: label + a tap-to-adjust stepper -->
         <LinearLayout
             android:id="@+id/quantityContainer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:gravity="center_vertical"
+            android:layout_marginEnd="8dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/actionsContainer"
@@ -108,16 +120,64 @@
                 android:textColor="@color/md_theme_outline"
                 android:textSize="12sp" />
 
-            <!-- Quantity Value -->
-            <TextView
-                android:id="@+id/textQuantity"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/md_theme_primary"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:text="42" />
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDecrementQty"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/cd_decrement_quantity"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:insetTop="0dp"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_remove"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/md_theme_primary"
+                    style="@style/Widget.Material3.Button.OutlinedButton.Icon" />
+
+                <!-- Quantity Value -->
+                <TextView
+                    android:id="@+id/textQuantity"
+                    android:layout_width="34dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/md_theme_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="42" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnIncrementQty"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/cd_increment_quantity"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:insetTop="0dp"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_add"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/md_theme_primary"
+                    style="@style/Widget.Material3.Button.OutlinedButton.Icon" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Actions Container (Edit/Delete) -->

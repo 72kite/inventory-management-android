@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_item"
+        android:enabled="true"
+        android:icon="@drawable/ic_add"
+        android:shortcutShortLabel="@string/shortcut_add_item_short"
+        android:shortcutLongLabel="@string/shortcut_add_item_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.cs_360assignmen_inv"
+            android:targetClass="com.example.cs_360assignmen_inv.AddItemActivity" />
+    </shortcut>
+</shortcuts>
